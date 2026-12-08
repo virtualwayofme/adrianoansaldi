@@ -263,3 +263,10 @@ body .aa-footer{padding-left:var(--wp--spacing--side,min(5vw,32px))!important;pa
 
 /* Schede articoli (slider Blog in home): la home sta in una post-content, quindi le regole dei titoli qui sopra aggiungevano margini al titolo delle schede */
 .aa-card>.wp-block-post-title{margin:0}
+
+/* Menu offcanvas: in apertura solo dissolvenza, senza spostamenti (sostituisce l'animazione di WordPress). */
+@keyframes aaMenuFade{from{opacity:0}to{opacity:1}}
+body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:aaMenuFade .3s ease-out both}
+body .aa-nav .is-menu-open *{translate:none!important;transform:none!important;animation:none!important}
+.aa-js body .aa-nav .is-menu-open .aa-r{opacity:1}
+@media (prefers-reduced-motion:reduce){body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:none}}
