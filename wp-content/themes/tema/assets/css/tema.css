@@ -270,3 +270,11 @@ body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:a
 body .aa-nav .is-menu-open *{translate:none!important;transform:none!important;animation:none!important}
 .aa-js body .aa-nav .is-menu-open .aa-r{opacity:1}
 @media (prefers-reduced-motion:reduce){body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:none}}
+
+/* Prima apertura del menu mobile fluida: la barra mantiene lo stato ristretto (senza animation:none faceva un salto di layout
+   proprio mentre compariva l'overlay; l'animazione aaShrink non intrappola il fixed, solo backdrop-filter e transform lo fanno)
+   e l'overlay ha gia il suo livello di composizione pronto. */
+@media (max-width:599px){
+	body .aa-header .aa-navbox:has(.is-menu-open){animation:aaShrink auto linear both;animation-timeline:scroll(root);animation-range:0 140px}
+	body .aa-nav .wp-block-navigation__responsive-container{will-change:opacity;backface-visibility:hidden}
+}
