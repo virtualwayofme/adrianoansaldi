@@ -22,3 +22,6 @@ section.aadc-strumenti{background:var(--wp--preset--color--paper)}.aadc-tools{di
 
 /* Casella messaggio: dimensione fissa, niente maniglia di ridimensionamento. */
 .aadc-form textarea{resize:none}
+/* Slider su telefono: una scheda a tutta larghezza, centrata (prima calc(100% - 12px) con aggancio a 4px la spostava a sinistra). */
+.aadc-work .aadc-work-grid,.aadc-slider .wp-block-post-template.aa-cards{scroll-padding-left:6px}
+@media (max-width:640px){.aadc-work .aadc-work-grid>.aadc-case,.aadc-slider .wp-block-post-template.aa-cards>li{flex-basis:100%}}

@@ -12,7 +12,7 @@ main>.wp-section,.wp-block-post-content>.wp-section{margin-block-start:0}
 /* header */
 .aa-header{position:sticky;top:16px;z-index:60;display:flex;justify-content:center;padding:16px var(--wp--spacing--side,min(5vw,32px)) 0;margin:0;pointer-events:none}
 .admin-bar .aa-header{top:calc(var(--wp-admin--admin-bar--height,32px) + 16px)}
-.aa-navbox{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;width:var(--wp--style--global--wide-size,1160px);max-width:100%;padding:8px 8px 8px 22px;background:rgba(250,241,227,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--wp--preset--color--contrast);border-radius:4px;box-shadow:4px 4px 0 var(--wp--preset--color--contrast)}
+.aa-navbox{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;width:var(--wp--style--global--wide-size,1160px);max-width:100%;padding:8px 8px 8px 22px;background:rgb(250,241,227);border:1px solid var(--wp--preset--color--contrast);border-radius:4px;box-shadow:4px 4px 0 var(--wp--preset--color--contrast)}
 .aa-navbox>*{margin:0!important}
 .aa-logo{margin:0;line-height:1;white-space:nowrap}
 .aa-logo a{font-family:var(--wp--preset--font-family--heading);font-size:24px;color:var(--wp--preset--color--contrast);text-decoration:none}
@@ -138,7 +138,7 @@ body{--wp--style--root--padding-left:var(--wp--spacing--side,min(5vw,32px));--wp
 
 /* Breadcrumbs: capsula con lo sfondo dell'header, separatore › nel colore accento, titolo lungo troncato */
 body .aa-crumbs{margin-top:0!important;margin-bottom:clamp(20px,3vw,32px)!important;line-height:1.5;color:var(--wp--preset--color--muted)}
-body .aa-crumbs ol{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;margin:0;padding:7px 16px;list-style:none;background:rgba(250,241,227,.92);border:1px solid rgba(75,42,24,.12);border-radius:999px;font-size:13px;letter-spacing:.01em}
+body .aa-crumbs ol{box-sizing:border-box;display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;margin:0;padding:7px 16px;list-style:none;background:rgba(250,241,227,.92);border:1px solid rgba(75,42,24,.12);border-radius:999px;font-size:13px;letter-spacing:.01em}
 body .aa-crumbs li{display:inline-flex;align-items:center;min-width:0}
 body .aa-crumbs li::after{content:"›"!important;margin:0 .55em;color:var(--wp--preset--color--accent);font-size:1.15em;line-height:1}
 body .aa-crumbs li:last-child::after{content:none!important}
@@ -146,7 +146,11 @@ body .aa-crumbs a{color:var(--wp--preset--color--muted);font-weight:500;text-dec
 body .aa-crumbs a:hover{color:var(--wp--preset--color--accent);text-decoration:underline}
 body .aa-crumbs [aria-current]{display:inline-block;max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--wp--preset--color--contrast)}
 @media (max-width:600px){
-	body .aa-crumbs [aria-current]{max-width:16ch}
+	/* Una sola riga che arriva fino al margine: il titolo occupa lo spazio rimasto e viene troncato solo al bordo */
+	body .aa-crumbs ol{flex-wrap:nowrap}
+	body .aa-crumbs li:not(:last-child){flex-shrink:0}
+	body .aa-crumbs li:last-child{flex:1 1 auto}
+	body .aa-crumbs [aria-current]{max-width:100%}
 }
 
 /* Titoli servizi: spazio per l'icona in alto a destra */
@@ -174,11 +178,8 @@ body .aa-header .aa-navbox{padding-top:7px!important;padding-bottom:7px!importan
 	body .aa-header .aa-navbox{padding-right:16px!important;padding-left:16px!important}
 }
 
-/* Menu aperto: backdrop-filter e animazione di restringimento intrappolavano l'overlay fixed */
-body .aa-header .aa-navbox:has(.is-menu-open){-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;transform:none}
-
 /* Menu offcanvas: logo fermo (bianco, sopra l'overlay), X nel punto del burger, voci allineate a logo e X.
-   Le misure --aa-* sono lette dallo script in parts/footer.html all'apertura. */
+   Le misure --aa-* sono lette da assets/js/tema.js all'apertura. */
 body .aa-navbox:has(.is-menu-open) .aa-logo{position:relative;z-index:100001}
 body .aa-navbox:has(.is-menu-open) .aa-logo a{color:#fff}
 body .aa-navbox:has(.is-menu-open) .aa-logo .aa-sep{color:rgb(243,201,176)}
@@ -187,6 +188,13 @@ body .aa-nav .is-menu-open .wp-block-navigation__responsive-container-content{pa
 body.admin-bar .aa-nav .is-menu-open .wp-block-navigation__responsive-dialog{margin-top:0}
 body .aa-nav .is-menu-open .wp-block-navigation__responsive-container-close{position:fixed;top:var(--aa-x-t,24px);left:var(--aa-x-l,auto);right:auto;width:var(--aa-x-w,24px);height:var(--aa-x-h,24px);display:flex;align-items:center;justify-content:center;z-index:100002}
 body .aa-nav .is-menu-open .wp-block-navigation-item__content{font-size:clamp(1.6rem,6.5vw,2.2rem)}
+
+/* Menu offcanvas: in apertura solo dissolvenza, senza spostamenti (sostituisce l'animazione di WordPress). */
+@keyframes aaMenuFade{from{opacity:0}to{opacity:1}}
+body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:aaMenuFade .3s ease-out both}
+body .aa-nav .is-menu-open *{translate:none!important;transform:none!important;animation:none!important}
+.aa-js body .aa-nav .is-menu-open .aa-r{opacity:1}
+@media (prefers-reduced-motion:reduce){body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:none}}
 
 /* ===== WhatsApp ===== */
 
@@ -263,18 +271,3 @@ body .aa-footer{padding-left:var(--wp--spacing--side,min(5vw,32px))!important;pa
 
 /* Schede articoli (slider Blog in home): la home sta in una post-content, quindi le regole dei titoli qui sopra aggiungevano margini al titolo delle schede */
 .aa-card>.wp-block-post-title{margin:0}
-
-/* Menu offcanvas: in apertura solo dissolvenza, senza spostamenti (sostituisce l'animazione di WordPress). */
-@keyframes aaMenuFade{from{opacity:0}to{opacity:1}}
-body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:aaMenuFade .3s ease-out both}
-body .aa-nav .is-menu-open *{translate:none!important;transform:none!important;animation:none!important}
-.aa-js body .aa-nav .is-menu-open .aa-r{opacity:1}
-@media (prefers-reduced-motion:reduce){body .aa-nav .wp-block-navigation__responsive-container.is-menu-open{animation:none}}
-
-/* Prima apertura del menu mobile fluida: la barra mantiene lo stato ristretto (senza animation:none faceva un salto di layout
-   proprio mentre compariva l'overlay; l'animazione aaShrink non intrappola il fixed, solo backdrop-filter e transform lo fanno)
-   e l'overlay ha gia il suo livello di composizione pronto. */
-@media (max-width:599px){
-	body .aa-header .aa-navbox:has(.is-menu-open){animation:aaShrink auto linear both;animation-timeline:scroll(root);animation-range:0 140px}
-	body .aa-nav .wp-block-navigation__responsive-container{will-change:opacity;backface-visibility:hidden}
-}
