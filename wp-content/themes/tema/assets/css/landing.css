@@ -1,0 +1,75 @@
+/* Landing (template "Landing", es. Collaborazioni): componenti aalp-*. Caricato da inc/assets.php solo sulle landing,
+   dopo home.css, da cui riprende etichette, titoli, bottoni e modulo contatti. */
+
+/* Spazi delle sezioni: più compatti della home, perché i contenuti sono più brevi */
+.aalp-scope,.aalp-flow,.aalp-faq,.aalp-contact{--wp--spacing--top:clamp(64px,7vw,104px);--wp--spacing--bottom:clamp(64px,7vw,104px)}
+:is(.aalp-hero,.aalp-scope,.aalp-flow,.aalp-faq,.aalp-contact) :is(.aadc-h1,.aadc-h2){text-wrap:balance}
+
+/* Hero: una colonna centrata */
+.aalp-hero{--wp--spacing--top:clamp(80px,10vw,152px);--wp--spacing--bottom:clamp(80px,10vw,152px)}
+.aalp-hero-txt{max-width:1080px;margin-inline:auto;text-align:center}
+.aalp-avatar{width:112px;height:112px;margin:0 auto 24px;overflow:hidden;border:1px solid var(--wp--preset--color--contrast);border-radius:50%;box-shadow:4px 4px 0 var(--wp--preset--color--accent)}
+.aalp-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.aalp-hero .aadc-label{font-size:clamp(13px,1.1vw,16px)}
+.aalp-hero .aadc-h1{margin:clamp(20px,2.4vw,32px) 0 0;font-size:clamp(44px,6vw,84px)}
+.aalp-lead{max-width:52ch;margin:26px auto 0;font-size:clamp(18px,2vw,21px);line-height:1.6;color:var(--wp--preset--color--muted)}
+.aalp-lead strong{font-weight:500;color:var(--wp--preset--color--contrast)}
+.aalp-hero .aadc-cta{justify-content:center}
+
+/* Cosa faccio: elenco su due colonne in una scheda */
+section.aalp-scope{background:var(--wp--preset--color--paper)}
+.aalp-card{padding:clamp(24px,3vw,40px);background:var(--wp--preset--color--white);border:1px solid var(--wp--preset--color--contrast);border-radius:20px;box-shadow:4px 4px 0 var(--wp--preset--color--contrast)}
+.aalp-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,56px);margin:0;padding:0;list-style:none}
+@media (max-width:800px){.aalp-list{grid-template-columns:1fr}}
+.aalp-list li{position:relative;margin:0;padding:15px 0 15px 34px;border-top:1px dashed var(--wp--preset--color--border);font-size:15px;line-height:1.5;color:var(--wp--preset--color--muted)}
+.aalp-list li:nth-child(-n+2){border-top:0}
+@media (max-width:800px){.aalp-list li:nth-child(2){border-top:1px dashed var(--wp--preset--color--border)}}
+.aalp-list li strong{display:block;font-size:17px;font-weight:500;color:var(--wp--preset--color--contrast)}
+.aalp-list li::before{content:"\2713";position:absolute;left:0;top:17px;width:21px;height:21px;border-radius:50%;background:var(--wp--preset--color--accent);color:#fff;font-size:11px;line-height:21px;text-align:center}
+
+/* Come funziona: 4 passi in fila */
+section.aalp-flow{background:var(--wp--preset--color--contrast);color:var(--wp--preset--color--surface)}
+.aalp-flow .aadc-label{color:#f3c9b0}
+.aalp-flow .aadc-h2{color:#fff}
+.aalp-flow .aadc-h2 em{color:#f3c9b0}
+.aalp-steps{--g:clamp(20px,2.6vw,36px);position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);margin:0;padding:0;list-style:none;counter-reset:aalp}
+.aalp-steps::before{content:"";position:absolute;left:27px;right:calc((100% - 3 * var(--g)) / 4 - 27px);top:27px;border-top:1.5px dashed rgba(255,255,255,.35)}
+.aalp-steps li{position:relative;margin:0;font-size:15px;line-height:1.55;color:#e6dcc8;counter-increment:aalp}
+.aalp-steps li::before{content:counter(aalp,decimal-leading-zero);position:relative;display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin-bottom:18px;border-radius:50%;background:var(--wp--preset--color--accent);color:#fff;font-family:var(--wp--preset--font-family--heading);font-size:22px;font-style:italic}
+.aalp-steps li strong{display:block;margin-bottom:6px;font-size:19px;font-weight:500;color:#fff}
+@media (max-width:900px){.aalp-steps{grid-template-columns:repeat(2,1fr)}.aalp-steps::before{display:none}}
+@media (max-width:560px){.aalp-steps{grid-template-columns:1fr}}
+
+/* Domande frequenti: titolo a sinistra, schede a destra che si aprono con un'animazione
+   (dove il browser non supporta ::details-content si aprono senza animazione) */
+.aalp-faq-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"head list" "more list";grid-template-rows:auto 1fr;gap:0 clamp(36px,6vw,88px);align-items:start}
+.aalp-faq-grid>.aadc-head{grid-area:head;margin-bottom:0}
+.aalp-faq-list{grid-area:list}
+.aalp-faq-more{grid-area:more;margin-top:clamp(24px,3vw,36px)}
+.aalp-faq-more .aadc-head-p{margin:0}
+.aalp-faq-more .aadc-cta{margin-top:24px}
+/* Mobile: "Non trovate la risposta?" dopo le domande */
+@media (max-width:900px){.aalp-faq-grid{grid-template-columns:1fr;grid-template-areas:"head" "list" "more";row-gap:32px}.aalp-faq-more{margin-top:0}}
+.aalp-faq-list{display:grid;gap:12px}
+.aalp-faq-list>.wp-block-details{margin:0;padding:0;background:var(--wp--preset--color--white);border:1px solid var(--wp--preset--color--contrast);border-radius:16px;box-shadow:2px 2px 0 var(--wp--preset--color--contrast);interpolate-size:allow-keywords;transition:box-shadow .3s ease}
+.aalp-faq-list>.wp-block-details[open]{box-shadow:4px 4px 0 var(--wp--preset--color--accent)}
+.aalp-faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;list-style:none;cursor:pointer;font-size:17px;font-weight:500;line-height:1.4;color:var(--wp--preset--color--contrast);transition:color .25s ease}
+.aalp-faq-list summary::-webkit-details-marker{display:none}
+.aalp-faq-list summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:45deg;translate:0 -3px;transition:rotate .3s ease,translate .3s ease}
+.aalp-faq-list summary:hover,.aalp-faq-list details[open] summary{color:var(--wp--preset--color--accent-text)}
+.aalp-faq-list details[open] summary::after{rotate:225deg;translate:0 3px}
+.aalp-faq-list summary:focus-visible{outline:2px solid var(--wp--preset--color--accent);outline-offset:-2px;border-radius:16px}
+.aalp-faq-list details::details-content{block-size:0;overflow:hidden;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+.aalp-faq-list details[open]::details-content{block-size:auto}
+.aalp-faq-list details>p{margin:0;padding:0 22px 20px;font-size:16px;line-height:1.6;color:var(--wp--preset--color--muted)}
+@media (prefers-reduced-motion:reduce){.aalp-faq-list summary::after,.aalp-faq-list details::details-content{transition:none}}
+
+/* Contatti */
+section.aalp-contact{background:var(--wp--preset--color--surface)}
+.aalp-contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);align-items:start}
+@media (max-width:900px){.aalp-contact-grid{grid-template-columns:1fr}}
+.aalp-formcard{padding:clamp(24px,3vw,40px);background:var(--wp--preset--color--white);border:1px solid var(--wp--preset--color--contrast);border-radius:20px;box-shadow:4px 4px 0 var(--wp--preset--color--contrast)}
+.aalp-formcard .aadc-form{margin-top:0}
+
+/* Editor: i margini automatici di WordPress tra i blocchi non servono dentro i componenti */
+.aalp-card>*{margin-block-start:0}

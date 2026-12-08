@@ -25,3 +25,26 @@ section.aadc-strumenti{background:var(--wp--preset--color--paper)}.aadc-tools{di
 /* Slider su telefono: una scheda a tutta larghezza, centrata (prima calc(100% - 12px) con aggancio a 4px la spostava a sinistra). */
 .aadc-work .aadc-work-grid,.aadc-slider .wp-block-post-template.aa-cards{scroll-padding-left:6px}
 @media (max-width:640px){.aadc-work .aadc-work-grid>.aadc-case,.aadc-slider .wp-block-post-template.aa-cards>li{flex-basis:100%}}
+
+/* Editor: gli stili di layout di WordPress, caricati dopo quelli del tema, aggiungevano margini nelle schede Progetti e Blog. */
+.aadc-case>.aadc-case-cat,.aadc-case>.aadc-case-p{margin-block-start:0}
+.aadc-case>.aadc-case-t{margin-block-start:4px}
+.aa-card>:not(.wp-block-post-featured-image){margin-block-start:0}
+
+/* Schede progetti: angoli e spaziatura dell'immagine e link del titolo nel CSS, non nel blocco. */
+.aadc-case .wp-block-image{margin:0 0 14px}
+.aadc-case .wp-block-image img{border-radius:12px}
+.aadc-case-t a{color:inherit;text-decoration:none}
+
+/* Metodo: riquadro che rimanda alla pagina Collaborazioni (per agenzie e studi). */
+.aadc-agency{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px clamp(24px,4vw,56px);margin:clamp(48px,6vw,72px) 0 0;padding:clamp(28px,3.4vw,44px);background:var(--wp--preset--color--contrast);border-radius:20px;box-shadow:6px 6px 0 var(--wp--preset--color--accent);rotate:-.6deg}
+.aadc-agency>p{grid-column:1;margin:0}
+.aadc-agency-k{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#f3c9b0}
+.aadc-agency-t{font-family:var(--wp--preset--font-family--heading);font-size:clamp(26px,3vw,38px);line-height:1.15;color:#fff}
+.aadc-agency-t em{color:#f3c9b0}
+.aadc-agency-s{max-width:56ch;font-size:16px;line-height:1.55;color:#e6dcc8}
+.aadc-agency .aadc-btn{grid-column:2;grid-row:1 / span 3;justify-self:end;white-space:nowrap}
+.aadc-agency .aadc-btn-fill,.aadc-agency .aadc-btn-fill:hover{background:var(--wp--preset--color--white);border-color:var(--wp--preset--color--white);color:var(--wp--preset--color--accent-text)}
+.aadc-agency .aadc-btn-fill{box-shadow:3px 3px 0 var(--wp--preset--color--accent)}
+.aadc-agency .aadc-btn-fill:hover{box-shadow:5px 5px 0 var(--wp--preset--color--accent)}
+@media (max-width:760px){.aadc-agency{grid-template-columns:1fr;rotate:0deg}.aadc-agency .aadc-btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}

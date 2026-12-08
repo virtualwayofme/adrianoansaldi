@@ -28,7 +28,12 @@ main>.wp-section,.wp-block-post-content>.wp-section{margin-block-start:0}
 .aa-nav .is-menu-open .wp-block-navigation__container{gap:0!important;width:100%}
 .aa-nav .is-menu-open .wp-block-navigation-item{width:100%;border-bottom:1px dashed rgba(246,233,216,.25)}
 .aa-nav .is-menu-open .wp-block-navigation-item__content{display:block!important;width:100%;padding:.9rem 0!important;font-family:var(--wp--preset--font-family--heading);font-size:clamp(2.2rem,9vw,3.2rem);font-weight:400;line-height:1.1;color:var(--wp--preset--color--surface)!important;background:none!important}
-.aa-nav .is-menu-open .aa-nav-cta .wp-block-navigation-item__content{color:#f3c9b0!important;font-style:italic}
+/* Menu mobile: "Collaborazioni" (contorno) e "Contattami" (pieno) affiancati in fondo all'elenco, allineati a destra */
+.aa-nav .is-menu-open .wp-block-navigation__container{flex-direction:row!important;flex-wrap:wrap;align-items:center!important}
+.aa-nav .is-menu-open :is(.aa-nav-alt,.aa-nav-cta){width:auto!important;margin-top:1.6rem;border-bottom:0!important}
+.aa-nav .is-menu-open .aa-nav-alt{margin-left:auto}
+.aa-nav .is-menu-open .aa-nav-alt>.wp-block-navigation-item__content{display:inline-block!important;width:auto!important;padding:calc(.8rem - 1px) 1.2rem!important;border:1px solid #d6c296;border-radius:999px;color:#d6c296!important;font-family:var(--wp--preset--font-family--body);font-size:clamp(1rem,4.2vw,1.125rem);font-style:normal;font-weight:500;line-height:1.2}
+.aa-nav .is-menu-open .aa-nav-cta>.wp-block-navigation-item__content{display:inline-block!important;width:auto!important;padding:.8rem 1.2rem!important;background:var(--wp--preset--color--accent)!important;color:#fff!important;border-radius:999px;font-family:var(--wp--preset--font-family--body);font-size:clamp(1rem,4.2vw,1.125rem);font-style:normal;font-weight:500;line-height:1.2}
 .aa-nav .wp-block-navigation__responsive-container-close{color:var(--wp--preset--color--surface)}
 /* label, card */
 .aa-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--wp--preset--color--accent-text)}
@@ -271,3 +276,21 @@ body .aa-footer{padding-left:var(--wp--spacing--side,min(5vw,32px))!important;pa
 
 /* Schede articoli (slider Blog in home): la home sta in una post-content, quindi le regole dei titoli qui sopra aggiungevano margini al titolo delle schede */
 .aa-card>.wp-block-post-title{margin:0}
+
+/* Menu: le voci non vanno mai a capo (con la voce in più l'header ristretto le spezzava). */
+.aa-nav .wp-block-navigation-item__content{white-space:nowrap}
+
+/* Menu: "Collaborazioni" a pillola con contorno, secondaria rispetto al pulsante pieno "Contattami". */
+.aa-nav .aa-nav-alt>.wp-block-navigation-item__content{padding:9px 18px;border:1px solid var(--wp--preset--color--contrast);border-radius:999px;color:var(--wp--preset--color--contrast);transition:background-color .2s,border-color .2s,color .2s}
+.aa-nav .aa-nav-alt>.wp-block-navigation-item__content:hover{background:var(--wp--preset--color--accent);border-color:var(--wp--preset--color--accent);color:var(--wp--preset--color--paper)}
+@media (max-width:1100px){.aa-nav .aa-nav-alt>.wp-block-navigation-item__content{padding:7px 13px}}
+
+/* "Collaborazioni" attaccato a "Contattami" (6px), come una coppia: il margine negativo compensa lo spazio tra le voci
+   (20px fino a 1100px; da 34 a 20px con lo scroll oltre 1100px, seguendo aaNavGap). */
+.aa-nav .wp-block-navigation__container>.aa-nav-alt+.aa-nav-cta{margin-left:-14px}
+@keyframes aaNavPair{from{margin-left:-28px}to{margin-left:-14px}}
+@media (min-width:1101px){
+	.aa-nav .wp-block-navigation__container>.aa-nav-alt+.aa-nav-cta{margin-left:-28px}
+	@supports (animation-timeline:scroll()){.aa-nav .wp-block-navigation__container>.aa-nav-alt+.aa-nav-cta{animation:aaNavPair linear both;animation-timeline:scroll(root);animation-range:0 140px}}
+}
+.aa-nav .is-menu-open .wp-block-navigation__container>.aa-nav-alt+.aa-nav-cta{margin-left:10px;animation:none}
