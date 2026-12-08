@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="https://www.adrianoansaldi.it/main-sitemap.xsl"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<sitemap>
+		<loc>https://www.adrianoansaldi.it/post-sitemap.xml</loc>
+		<lastmod>2026-12-08T10:15:50+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://www.adrianoansaldi.it/page-sitemap.xml</loc>
+		<lastmod>2026-12-08T10:16:15+00:00</lastmod>
+	</sitemap>
+</sitemapindex>
