@@ -16,3 +16,9 @@ section.aadc-strumenti{background:var(--wp--preset--color--paper)}.aadc-tools{di
 @keyframes aaHeroUp{from{opacity:0;translate:0 22px}}
 .aa-js .aadc-hero :is(.aadc-hero-sub,.aadc-cta).aa-r{opacity:1;translate:none}
 @media (prefers-reduced-motion:no-preference){.aadc-hero .aadc-hero-sub{animation:aaHeroUp .7s cubic-bezier(.3,0,.3,1) .5s backwards}.aadc-hero .aadc-cta{animation:aaHeroUp .7s cubic-bezier(.3,0,.3,1) .65s backwards}}
+
+/* Slider Progetti e Blog su mobile: solo scorrimento orizzontale, lo scroll verticale passa alla pagina (le schede ruotate facevano scorrere il box anche in verticale). */
+.aadc-work .aadc-work-grid,.aadc-slider .wp-block-post-template.aa-cards{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+
+/* Casella messaggio: dimensione fissa, niente maniglia di ridimensionamento. */
+.aadc-form textarea{resize:none}
